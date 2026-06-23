@@ -1,0 +1,198 @@
+/* ============================================
+   番茄钟 - 极简暗色主题
+   ============================================ */
+
+:root {
+  --bg: #1a1a2e;
+  --bg-card: #16213e;
+  --text: #eaeaea;
+  --text-muted: #8e8e9a;
+  --focus-start: #ee5a24;
+  --focus-end: #ff6b6b;
+  --break-start: #2b8a3e;
+  --break-end: #51cf66;
+  --btn-primary-bg: #ee5a24;
+  --btn-primary-hover: #ff7b4a;
+  --btn-secondary-bg: #2d2d4a;
+  --btn-secondary-hover: #3d3d5a;
+  --ring-bg: #2d2d4a;
+  --radius: 12px;
+  --transition: 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+}
+
+/* ---- 标题 ---- */
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--text);
+  opacity: 0.9;
+}
+
+/* ---- 计时器 ---- */
+.timer-section {
+  position: relative;
+  width: 220px;
+  height: 220px;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: var(--ring-bg);
+  stroke-width: 8;
+}
+
+#progress-ring-fill {
+  fill: none;
+  stroke: var(--focus-start);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 552.92;  /* 2 * PI * 88 ≈ 552.92 */
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.5s linear, stroke 0.5s ease;
+}
+
+#progress-ring-fill.break-mode {
+  stroke: var(--break-start);
+}
+
+.timer-display {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.timer-text {
+  font-size: 48px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 3px;
+  color: var(--text);
+}
+
+.mode-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* ---- 按钮 ---- */
+.button-group {
+  display: flex;
+  gap: 16px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform 0.15s ease;
+  outline: none;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-icon {
+  font-size: 16px;
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--btn-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--btn-secondary-hover);
+}
+
+/* ---- 统计 ---- */
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+}
+
+.stats-label {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.stats-count {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---- 闪烁动画（计时结束提示） ---- */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.flash .timer-text {
+  animation: pulse 0.6s ease-in-out 6;
+}
+
+.flash #progress-ring-fill {
+  animation: pulse 0.6s ease-in-out 6;
+}

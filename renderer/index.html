@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>🍅 Pomodoro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 标题 -->
+    <h1 class="title">🍅 Pomodoro</h1>
+
+    <!-- 计时器区域 -->
+    <div class="timer-section">
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="progress-ring-bg" cx="100" cy="100" r="88" />
+        <circle id="progress-ring-fill" cx="100" cy="100" r="88" />
+      </svg>
+      <div class="timer-display">
+        <span id="timer-text" class="timer-text">25:00</span>
+        <span id="mode-label" class="mode-label">专注时间</span>
+      </div>
+    </div>
+
+    <!-- 按钮区 -->
+    <div class="button-group">
+      <button id="btn-toggle" class="btn btn-primary">
+        <span class="btn-icon">▶</span>
+        <span class="btn-text">开始</span>
+      </button>
+      <button id="btn-reset" class="btn btn-secondary">
+        <span class="btn-icon">↺</span>
+        <span class="btn-text">重置</span>
+      </button>
+    </div>
+
+    <!-- 完成计数 -->
+    <div class="stats">
+      <span class="stats-label">已完成</span>
+      <span class="stats-count">🍅 × <span id="pomodoro-count">0</span></span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
